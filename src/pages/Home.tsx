@@ -100,6 +100,13 @@ const projects: Project[] = [
     tags: ["STM32", "LoRaWAN", "C", "Low power"],
   },
   {
+    title: "Smart Office IoT System",
+    context: "Freelance, 2020–2023",
+    description:
+      "IoT system for a smart office, built on ESP32 wireless SoCs and Embedded Linux. I managed the project and developed the system.",
+    tags: ["ESP32", "Wireless SoC", "Embedded Linux", "IoT"],
+  },
+  {
     title: "Bluetooth NFC Mobile Printer",
     context: "PT Prasimax, 2017–2020",
     description:
