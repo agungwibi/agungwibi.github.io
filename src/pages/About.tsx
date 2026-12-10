@@ -27,7 +27,7 @@ const skills = [
 
   const timeline = [
     {
-      year: "2024 – Now",
+      year: "2023 – Now",
       role: "Embedded Engineer",
       company: "Stone Devices Sdn Bhd, Johor, Malaysia",
       bullets: [

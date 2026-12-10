@@ -4,7 +4,7 @@ export function Footer() {
     <footer className="py-6 mt-8">
       <div className="container mx-auto text-center">
         <p className="text-sm text-muted-foreground">
-          © 2025 Agung Wibisono — Built with love ❤️.
+          © {new Date().getFullYear()} Agung Wibisono
         </p>
       </div>
     </footer>
