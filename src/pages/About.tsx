@@ -26,7 +26,7 @@ const timeline = [
     bullets: [
       "ePerso: scaling an NFC card personalization system to drive up to 72 FEIG readers in parallel (C++ service, web interface for operators).",
       "NFCKEY.com: full-stack e-commerce and web-to-print platform on Shopify, TypeScript and AWS (EC2, KMS).",
-      "AI infrastructure on Claude and OpenAI: knowledge RAG, an orchestrator agent with sub-agents and MCP tools, automated pipelines and guardrails.",
+      "AI infrastructure on Claude and OpenAI: knowledge RAG, an orchestrator agent with sub-agents and MCP tools, automated pipelines and guardrails, with backend services and tools in Rust.",
     ],
   },
   {
@@ -130,7 +130,7 @@ export function About() {
                   <p>
                     Over time I moved up the stack. I build{" "}
                     <strong>full-stack web platforms</strong> in TypeScript, React and
-                    Node.js, deploy them on <strong>AWS</strong>, and write Android and
+                    Node.js, write backend services in <strong>Rust</strong>, deploy them on <strong>AWS</strong>, and write Android and
                     iOS apps when a device needs one. My current e-commerce work,
                     NFCKEY.com, runs on Shopify and AWS.
                   </p>
@@ -142,7 +142,9 @@ export function About() {
                     <strong>knowledge RAG system</strong> (embeddings and vector search),
                     an <strong>orchestrator agent</strong> that routes work to specialized
                     sub-agents and <strong>MCP tools</strong>, automated pipelines, and{" "}
-                    <strong>guardrails</strong> with human review. I choose models and tune
+                    <strong>guardrails</strong> with human review. The backend services and
+                    tools behind this cloud AI infrastructure are written in{" "}
+                    <strong>Rust</strong>. I choose models and tune
                     them for quality, latency and cost, and I use coding agents such as
                     Claude Code and Codex every day for design, coding, testing and
                     documentation.
@@ -161,7 +163,7 @@ export function About() {
                     <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
                       <li>
                         <strong>AI infrastructure</strong>: RAG, multi-agent orchestration,
-                        MCP tools and guardrails on Claude and OpenAI.
+                        MCP tools and guardrails on Claude and OpenAI, with Rust backend services.
                       </li>
                       <li>
                         <strong>NFCKEY.com</strong>: e-commerce and web-to-print platform

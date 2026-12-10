@@ -43,6 +43,7 @@ const aiSkills = [
 const softwareSkills = [
   "React",
   "TypeScript",
+  "Rust (backend & tooling)",
   "Node.js (Fastify)",
   "PostgreSQL / Redis / SQLite",
   "Shopify",
@@ -65,8 +66,8 @@ const projects: Project[] = [
     title: "AI Infrastructure",
     context: "Stone Devices, 2026–present",
     description:
-      "Company AI system on the Anthropic Claude and OpenAI platforms: a knowledge RAG system, an orchestrator agent that routes tasks to specialized sub-agents and MCP tools, automated pipelines, and guardrails with human-in-the-loop review. LLM coding agents handle design, coding, testing and documentation as a software factory.",
-    tags: ["Claude", "OpenAI", "RAG", "MCP", "Multi-agent"],
+      "Company AI system on the Anthropic Claude and OpenAI platforms: a knowledge RAG system, an orchestrator agent that routes tasks to specialized sub-agents and MCP tools, automated pipelines, and guardrails with human-in-the-loop review. Backend services and tools are written in Rust. LLM coding agents handle design, coding, testing and documentation as a software factory.",
+    tags: ["Claude", "OpenAI", "Rust", "RAG", "MCP", "Multi-agent"],
   },
   {
     title: "NFCKEY.com",
@@ -150,7 +151,7 @@ export function Home() {
           I have spent 14 years building firmware and hardware for real
           products: POS data capture, NFC readers, mobile printers and LoRaWAN
           sensors. Today I also build the web platforms that go with them and
-          the AI systems that help a small team ship faster.
+          the AI systems, with Rust backends, that help a small team ship faster.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Button size="lg" asChild>
