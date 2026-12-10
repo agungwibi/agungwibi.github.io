@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Download, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
+import { Download, ExternalLink, Github, Linkedin, Mail, Youtube } from "lucide-react";
 
 const SkillBadge = ({ children }: { children: React.ReactNode }) => (
   <Badge variant="secondary" className="text-md">
@@ -23,9 +23,21 @@ const embeddedSkills = [
   "Bare-metal",
   "STM32 / ARM Cortex-M",
   "FPGA & CPLD (VHDL)",
-  "NFC (MIFARE, ISO 14443, ISO 15693)",
+  "NFC (MIFARE, DESFire, NTAG)",
+  "Access control (Wiegand)",
   "LoRaWAN / MQTT / BLE",
   "Schematic & PCB design (Altium)",
+];
+
+const aiSkills = [
+  "Anthropic Claude (API, Agent SDK, MCP)",
+  "OpenAI (API, Codex)",
+  "RAG (embeddings, vector search)",
+  "Orchestrator & multi-agent systems",
+  "AI pipelines & automation",
+  "Guardrails & evaluation",
+  "Context engineering",
+  "Claude Code / Codex",
 ];
 
 const softwareSkills = [
@@ -34,6 +46,7 @@ const softwareSkills = [
   "Node.js (Fastify)",
   "PostgreSQL / Redis / SQLite",
   "Shopify",
+  "AWS (EC2, KMS)",
   "Python",
   "Android (Kotlin)",
   "iOS (Swift)",
@@ -44,17 +57,39 @@ type Project = {
   context: string;
   description: string;
   tags: string[];
-  link?: { href: string; label: string };
+  link?: { href: string; label: string; video?: boolean };
 };
 
 const projects: Project[] = [
   {
-    title: "NFCKey.com",
-    context: "Latest project",
+    title: "AI Infrastructure",
+    context: "Stone Devices, 2026–present",
     description:
-      "Online shop and web-to-print app for custom NFC keyfobs. Customers design their keyfob in the browser and order through a Shopify store. I built the whole stack.",
-    tags: ["Full-stack", "Web-to-print", "Shopify", "NFC"],
-    link: { href: "https://nfckey.com", label: "nfckey.com" },
+      "Company AI system on the Anthropic Claude and OpenAI platforms: a knowledge RAG system, an orchestrator agent that routes tasks to specialized sub-agents and MCP tools, automated pipelines, and guardrails with human-in-the-loop review. LLM coding agents handle design, coding, testing and documentation as a software factory.",
+    tags: ["Claude", "OpenAI", "RAG", "MCP", "Multi-agent"],
+  },
+  {
+    title: "NFCKEY.com",
+    context: "Stone Devices, 2026–present",
+    description:
+      "Full-stack e-commerce and web-to-print platform for custom NFC keyfobs. Customers design their keyfob in the browser and order through Shopify. Built in TypeScript and deployed on AWS EC2, with AWS KMS for key management.",
+    tags: ["TypeScript", "Shopify", "AWS", "Web-to-print"],
+    link: { href: "https://www.nfckey.com", label: "nfckey.com" },
+  },
+  {
+    title: "ePerso NFC Personalization",
+    context: "Stone Devices, 2023–present",
+    description:
+      "Started as an NFC tester with a single FEIG reader and grew into an on-premise card personalization system. A multi-threaded C++ service drives up to 72 FEIG readers in parallel for MIFARE/NTAG encoding, with a web interface for operators.",
+    tags: ["C++", "FEIG", "MIFARE / NTAG", "React"],
+  },
+  {
+    title: "Access Control Reader",
+    context: "Stone Devices, 2023–2025",
+    description:
+      "Compact NFC access control reader built on an SoC (ARM + NFC), supporting MIFARE Classic, Ultralight, DESFire and NTAG credentials, with a Wiegand interface to access control panels.",
+    tags: ["ARM SoC", "NFC", "DESFire", "Wiegand"],
+    link: { href: "https://www.stonedevices.com", label: "stonedevices.com" },
   },
   {
     title: "LoRaWAN IoT Sensor Node",
@@ -95,8 +130,9 @@ const projects: Project[] = [
     title: "POS Tapping Box",
     context: "PT Prasimax, 2011–2015",
     description:
-      "Data capture box for cash registers and POS systems. As lead engineer I wrote the RTOS firmware in C for an ARM MCU paired with an FPGA, so data is captured deterministically.",
-    tags: ["ARM MCU", "FPGA", "RTOS", "C"],
+      "Patented device that taps the USB 2.0 link between a POS terminal and its receipt printer to capture transaction data. As lead engineer I wrote the RTOS firmware in C for an ARM MCU paired with an FPGA, so data is captured deterministically.",
+    tags: ["ARM MCU", "FPGA", "RTOS", "USB 2.0"],
+    link: { href: "https://www.youtube.com/watch?v=JsOOwmaLnSo", label: "Watch the demo", video: true },
   },
 ];
 
@@ -108,12 +144,13 @@ export function Home() {
           Agung Wibisono
         </h1>
         <p className="text-xl md:text-2xl font-medium mb-6">
-          Embedded Software Engineer · Johor, Malaysia
+          Embedded, Full-Stack & AI Engineer · Johor, Malaysia
         </p>
         <p className="max-w-2xl text-lg md:text-xl text-muted-foreground mb-8">
           I have spent 14 years building firmware and hardware for real
-          products: POS data capture, NFC devices, mobile printers and LoRaWAN
-          sensors. I also build the web and mobile apps that go with them.
+          products: POS data capture, NFC readers, mobile printers and LoRaWAN
+          sensors. Today I also build the web platforms that go with them and
+          the AI systems that help a small team ship faster.
         </p>
         <div className="flex flex-col sm:flex-row gap-4">
           <Button size="lg" asChild>
@@ -152,23 +189,21 @@ export function Home() {
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-12">
           Skills
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div>
-            <h3 className="text-2xl font-semibold mb-6">Embedded</h3>
-            <div className="flex flex-wrap justify-center gap-3">
-              {embeddedSkills.map((skill) => (
-                <SkillBadge key={skill}>{skill}</SkillBadge>
-              ))}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+          {[
+            { title: "Embedded", items: embeddedSkills },
+            { title: "AI Engineering", items: aiSkills },
+            { title: "Software & Cloud", items: softwareSkills },
+          ].map((group) => (
+            <div key={group.title}>
+              <h3 className="text-2xl font-semibold mb-6">{group.title}</h3>
+              <div className="flex flex-wrap justify-center gap-3">
+                {group.items.map((skill) => (
+                  <SkillBadge key={skill}>{skill}</SkillBadge>
+                ))}
+              </div>
             </div>
-          </div>
-          <div>
-            <h3 className="text-2xl font-semibold mb-6">Software</h3>
-            <div className="flex flex-wrap justify-center gap-3">
-              {softwareSkills.map((skill) => (
-                <SkillBadge key={skill}>{skill}</SkillBadge>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
@@ -196,8 +231,9 @@ export function Home() {
                       rel="noopener noreferrer"
                       className="inline-flex items-center text-sm font-medium underline underline-offset-4"
                     >
+                      {p.link.video && <Youtube className="mr-1 h-4 w-4" />}
                       {p.link.label}
-                      <ExternalLink className="ml-1 h-4 w-4" />
+                      {!p.link.video && <ExternalLink className="ml-1 h-4 w-4" />}
                     </a>
                   )}
                 </CardContent>

@@ -2,97 +2,107 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { motion } from "framer-motion"; // Import motion for animations
+import { motion } from "framer-motion";
 
-// NOTE: Icons are no longer needed in this file after removing the profile card
-// import { Github, Mail, Download } from "lucide-react";
-
-// NOTE: These components are no longer needed after removing the profile card
-// import { Avatar } from "@/components/ui/avatar";
-// import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
-
-export function About() {
 const skills = [
-    { name: "C / C++", level: 9 },
-    { name: "RTOS (FreeRTOS / Zephyr)", level: 9 },
-    { name: "Embedded Linux", level: 8 },
-    { name: "IoT (MQTT / LoRaWAN)", level: 8 },
-    { name: "Python", level: 7 },
-    { name: "TypeScript / Full-stack", level: 7 },
-    { name: "Schematic & PCB Design", level: 7 },
-    { name: "Kotlin / Swift", level: 5 },
-    { name: "AI Tools", level: 7 },
-    { name: "VHDL / FPGA", level: 6 },
-  ];
+  { name: "C / C++", level: 9 },
+  { name: "RTOS (FreeRTOS / Zephyr)", level: 9 },
+  { name: "NFC / RFID & access control", level: 9 },
+  { name: "Embedded Linux", level: 8 },
+  { name: "IoT (MQTT / LoRaWAN)", level: 8 },
+  { name: "AI engineering (LLM agents, RAG, MCP)", level: 7 },
+  { name: "TypeScript / Full-stack", level: 7 },
+  { name: "Python", level: 7 },
+  { name: "Schematic & PCB design", level: 7 },
+  { name: "VHDL / FPGA", level: 6 },
+  { name: "Kotlin / Swift", level: 5 },
+];
 
-  const timeline = [
-    {
-      year: "2023 – Now",
-      role: "Embedded Engineer",
-      company: "Stone Devices Sdn Bhd, Johor, Malaysia",
-      bullets: [
-        "SoC-based access control device (ARM + NFC). Deep NFC and cybersecurity experience.",
-        "Android (Kotlin) and iOS (Swift) apps for NFC testing.",
-        "MES/MIS development (React, Fastify, Redis, PostgreSQL)."
-      ]
-    },
-    {
-      year: "2020 – 2023",
-      role: "Embedded System Consultant (Freelance)",
-      company: "Various",
-      bullets: [
-        "LoRaWAN sensors, STM32 + external ADC + Lattice FPGA.",
-        "ESP32/Embedded Linux IoT projects and low-power sensor firmware.",
-        "EDC, WiFi/Bluetooth devices and remote collaborations."
-      ]
-    },
-    {
-      year: "2017 – 2020",
-      role: "Head of R&D / Senior Firmware Engineer",
-      company: "PT Prasimax Inovasi Teknologi",
-      bullets: [
-        "Managed and shipped firmware/hardware for mass-produced products.",
-        "Mentoring and legacy firmware management for ARM + FPGA systems."
-      ]
-    }
-  ];
+const timeline = [
+  {
+    year: "2026 – Present",
+    role: "Embedded, Full-Stack & AI Engineer",
+    company: "Stone Devices Sdn Bhd, Johor, Malaysia",
+    bullets: [
+      "ePerso: scaling an NFC card personalization system to drive up to 72 FEIG readers in parallel (C++ service, web interface for operators).",
+      "NFCKEY.com: full-stack e-commerce and web-to-print platform on Shopify, TypeScript and AWS (EC2, KMS).",
+      "AI infrastructure on Claude and OpenAI: knowledge RAG, an orchestrator agent with sub-agents and MCP tools, automated pipelines and guardrails.",
+    ],
+  },
+  {
+    year: "2023 – 2025",
+    role: "Embedded Engineer",
+    company: "Stone Devices Sdn Bhd, Johor, Malaysia",
+    bullets: [
+      "NFC access control reader on an ARM + NFC SoC with a Wiegand interface.",
+      "First version of ePerso, an NFC tester on Windows IoT (React, C++ WebSocket, SQLite).",
+      "MES for smartcard manufacturing (React, Fastify, Redis, PostgreSQL) and NFC test apps for Android and iOS.",
+    ],
+  },
+  {
+    year: "2020 – 2023",
+    role: "Embedded System Consultant (Freelance)",
+    company: "Self-employed, Remote",
+    bullets: [
+      "LoRaWAN wireless sensor R&D with STM32, an external ADC and a Lattice FPGA.",
+      "ESP32 and Embedded Linux IoT projects, and low-power Sigfox sensor hardware and firmware.",
+      "EDC terminal with STM32, Wi-Fi, Bluetooth, TFT LCD and thermal printer.",
+    ],
+  },
+  {
+    year: "2017 – 2020",
+    role: "Head of R&D / Senior Firmware Engineer",
+    company: "PT Prasimax Inovasi Teknologi, Depok, Indonesia",
+    bullets: [
+      "Led the Mobile Smart Printer project (ARM MCU, NFC, SAM, Bluetooth, thermal printer).",
+      "Took the Tapping Box into mass production; units shipped to Argentina.",
+      "Mentored new firmware and hardware engineers.",
+    ],
+  },
+  {
+    year: "2015 – 2016",
+    role: "R&D Firmware Engineer",
+    company: "Kulim Smart Technologies Sdn Bhd, Johor, Malaysia",
+    bullets: [
+      "Electronics and firmware for a 3-inch Pipeline Inspection Gauge (C/C++, VHDL on FPGA and CPLD).",
+    ],
+  },
+  {
+    year: "2011 – 2015",
+    role: "R&D Embedded System Engineer",
+    company: "PT Prasimax Inovasi Teknologi, Depok, Indonesia",
+    bullets: [
+      "Lead engineer for the POS Tapping Box: RTOS firmware on an ARM MCU with an FPGA.",
+      "Embedded application for a QR code and NFC point-of-interaction device.",
+    ],
+  },
+];
 
-  // Animation variants for framer-motion
-  const fadeIn = {
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.5 }
-  };
-
-  const ProficiencyScale = ({ level }: { level: number }) => {
-  return (
-    <div className="flex items-center gap-1">
-      {Array.from({ length: 10 }).map((_, index) => (
-        <div
-          key={index}
-          className={`h-2 w-full rounded-sm ${
-            index < level ? "bg-primary" : "bg-muted"
-          }`}
-        />
-      ))}
-    </div>
-  );
+const fadeIn = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.5 },
 };
 
+const ProficiencyScale = ({ level }: { level: number }) => (
+  <div className="flex items-center gap-1">
+    {Array.from({ length: 10 }).map((_, index) => (
+      <div
+        key={index}
+        className={`h-2 w-full rounded-sm ${index < level ? "bg-primary" : "bg-muted"}`}
+      />
+    ))}
+  </div>
+);
+
+export function About() {
   return (
     <main className="min-h-screen bg-background py-12 px-6 sm:px-12 lg:px-24">
-      {/* REMOVED: The multi-column grid.
-        We now use a single-column (max-w-6xl) for a cleaner flow.
-      */}
       <div className="max-w-6xl mx-auto">
-        
-        {/* Main "About" section */}
         <section>
           <motion.div {...fadeIn}>
-            <div className="flex items-start justify-between gap-6">
-              <h2 className="text-3xl font-extrabold">About Me</h2>
-            </div>
+            <h2 className="text-3xl font-extrabold">About Me</h2>
           </motion.div>
 
           <motion.div {...fadeIn} transition={{ duration: 0.5, delay: 0.1 }}>
@@ -100,74 +110,97 @@ const skills = [
               <CardContent className="p-0">
                 <div className="text-sm text-foreground leading-relaxed space-y-4">
                   <p>
-                    Hey there 👋,  I’m <strong>Agung</strong>, a curious engineer who’s been writing code since floppy disks were still cool. My coding journey started at age 12, when I used{" "}
-                    <strong>Pascal on Windows 3.1</strong>  just to make math calculations look cooler. From there, I'm continuing my obesession with{" "}
-                    <strong>Visual Basic, 8051 assembly, C on countless microcontrollers</strong>, and even <strong>schematic and PCB design</strong> — 
-                    because I just couldn’t stop building things that blinked, beeped, or even moved.
+                    I'm <strong>Agung Wibisono</strong>, an engineer based in Johor,
+                    Malaysia. I started programming at 12, writing{" "}
+                    <strong>Pascal on Windows 3.1</strong>, and moved on to Visual
+                    Basic, <strong>8051 assembly and C on microcontrollers</strong>,
+                    and <strong>schematic and PCB design</strong>.
                   </p>
 
                   <p>
-                    That spark grew into a career in <strong>embedded software R&amp;D</strong>, where I learned to make devices think in real time and connected to the real world. Starting from tiny microcontrollers to{" "}
-                    <strong>FPGA</strong> and then <strong>embedded Linux systems</strong>. Over time, my curiosity expanded : I began crafting {" "}
-                    <strong>full-stack web platforms</strong>, <strong>mobile apps</strong>, and exploring how <strong>AI</strong> can supercharge software development. 
+                    I have worked in <strong>embedded R&amp;D for over 14 years</strong>,
+                    designing firmware and hardware for products that went into
+                    production: POS data capture devices, mobile NFC printers, pipeline
+                    inspection tools, LoRaWAN sensors and NFC access control readers.
+                    My work covers bare-metal and RTOS firmware on ARM MCUs,{" "}
+                    <strong>FPGA design in VHDL</strong>, <strong>Embedded Linux</strong>,
+                    and NFC security with MIFARE DESFire, NTAG and Secure Access Modules.
                   </p>
 
                   <p>
-                    I’ve been enjoying the shift to <strong>modern JavaScript frameworks</strong> lately, appreciating the high developer experience on building responsive web app, 
-                    and vast community support they provide. It's been a rewarding challenge to shift my low-level embedded-style thinking into building fast, responsive, and reliable web apps.
-                  </p>
-                  <p>
-                    These days, I’m diving deep into the <strong>NFC and cybersecurity world</strong>, learning about <strong>cryptography, PKI</strong>, and the good old <strong>CIA triad</strong> (Confidentiality, Integrity, Availability) — basically, how to make sure your data sleeps better at night.
+                    Over time I moved up the stack. I build{" "}
+                    <strong>full-stack web platforms</strong> in TypeScript, React and
+                    Node.js, deploy them on <strong>AWS</strong>, and write Android and
+                    iOS apps when a device needs one. My current e-commerce work,
+                    NFCKEY.com, runs on Shopify and AWS.
                   </p>
 
                   <p>
-                    Through it all, one thing hasn’t changed : I’m still that kid who loves to learn, tinker, and create. Whether it’s firmware for a sensor, a web dashboard for IoT, 
-                    or just another side project that probably started with “what if I could improve this?”
+                    As an <strong>AI engineer</strong>, I set up and run my company's AI
+                    infrastructure on the <strong>Anthropic Claude</strong> and{" "}
+                    <strong>OpenAI</strong> platforms. That includes a{" "}
+                    <strong>knowledge RAG system</strong> (embeddings and vector search),
+                    an <strong>orchestrator agent</strong> that routes work to specialized
+                    sub-agents and <strong>MCP tools</strong>, automated pipelines, and{" "}
+                    <strong>guardrails</strong> with human review. I choose models and tune
+                    them for quality, latency and cost, and I use coding agents such as
+                    Claude Code and Codex every day for design, coding, testing and
+                    documentation.
+                  </p>
+
+                  <p>
+                    What ties it together is that I can take a product from the circuit
+                    board to the cloud and the AI layer on top, and I enjoy learning
+                    whatever the next part of that path needs.
                   </p>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <h3 className="text-sm font-semibold">Selected Projects</h3>
+                    <h3 className="text-sm font-semibold">Recent Work</h3>
                     <ul className="mt-3 space-y-3 text-sm text-muted-foreground">
                       <li>
-                        <strong>Access Control SoC (ARM + NFC)</strong> : NFC expertise (MIFARE, ISO14443) and secure device design; accompanying
-                        mobile apps for nfc testing (Kotlin / Swift).
+                        <strong>AI infrastructure</strong>: RAG, multi-agent orchestration,
+                        MCP tools and guardrails on Claude and OpenAI.
                       </li>
                       <li>
-                        <strong>NFC Tester machine</strong> : C++ backend, SQLite, React frontend, and Windows IoT.
+                        <strong>NFCKEY.com</strong>: e-commerce and web-to-print platform
+                        for custom NFC keyfobs (TypeScript, Shopify, AWS).
                       </li>
                       <li>
-                        <strong>MES / MIS for Smartcard Manufacturing</strong> — React front-end with Fastify backend, MQTT broker, and PostgreSQL.
+                        <strong>ePerso</strong>: NFC card personalization driving up to 72
+                        FEIG readers in parallel.
+                      </li>
+                      <li>
+                        <strong>Access control reader</strong>: ARM + NFC SoC with a
+                        Wiegand interface.
                       </li>
                     </ul>
                   </div>
 
                   <div>
-                    <h3 className="text-sm font-semibold">What I bring</h3>
+                    <h3 className="text-sm font-semibold">What I Bring</h3>
                     <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-                      <li>Hardware-aware software design and performance-first engineering.</li>
-                      <li>Experience shipping embedded products to production at scale.</li>
-                      <li>Strong system thinking: Real-time systems, signal processing, and deterministic behavior.</li>
+                      <li>Software design that takes the hardware into account.</li>
+                      <li>Experience taking embedded products into mass production.</li>
+                      <li>Real-time systems, signal processing and deterministic behavior.</li>
+                      <li>Practical AI systems built for reliability, cost and safety.</li>
                     </ul>
                   </div>
                 </div>
 
                 <Separator className="my-6" />
 
-                <h3 className="text-sm font-semibold">Experience Timeline</h3>
+                <h3 className="text-sm font-semibold">Experience</h3>
                 <div className="mt-4 space-y-4">
                   {timeline.map((item) => (
                     <article key={item.year} className="flex gap-4 items-start">
-                      <div className="w-28 text-xs text-muted-foreground">{item.year}</div>
+                      <div className="w-28 shrink-0 text-xs text-muted-foreground">
+                        {item.year}
+                      </div>
                       <div className="flex-1">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="text-sm font-semibold">{item.role}</div>
-                            <div className="text-xs text-muted-foreground">{item.company}</div>
-                          </div>
-                        </div>
-
+                        <div className="text-sm font-semibold">{item.role}</div>
+                        <div className="text-xs text-muted-foreground">{item.company}</div>
                         <ul className="mt-2 text-sm text-muted-foreground list-disc list-inside space-y-1">
                           {item.bullets.map((b) => (
                             <li key={b}>{b}</li>
@@ -180,15 +213,21 @@ const skills = [
 
                 <Separator className="my-6" />
 
-                <div className="flex items-center justify-between">
-                  <div className="text-sm text-muted-foreground">Education: B.Eng (Electrical Engineering - Control), University of Indonesia</div>
-
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                  <div className="text-sm text-muted-foreground">
+                    Education: B.Eng. in Electrical Engineering (Control), University
+                    of Indonesia
+                  </div>
                   <div className="flex gap-2">
-                    <Button asChild>
-                      <a href="https://github.com/agungwibi" target="_blank" rel="noreferrer">View GitHub</a>
+                    <Button variant="outline" asChild>
+                      <a href="https://github.com/agungwibi" target="_blank" rel="noreferrer">
+                        GitHub
+                      </a>
                     </Button>
-                    <Button variant="default" asChild className="">
-                      <a href="/AGUNG_WIBISONO.pdf" download >Download Full CV</a>
+                    <Button asChild>
+                      <a href="/AGUNG_WIBISONO.pdf" download>
+                        Download CV
+                      </a>
                     </Button>
                   </div>
                 </div>
@@ -196,17 +235,11 @@ const skills = [
             </Card>
           </motion.div>
 
-          {/* MOVED: The "Core Proficiencies" card is now here,
-            below the main "About" card.
-          */}
           <motion.div {...fadeIn} transition={{ duration: 0.5, delay: 0.2 }}>
             <Card className="mt-6 p-6">
               <CardHeader className="p-0">
-                <CardTitle className="text-sm font-semibold">
-                  Core Proficiencies
-                </CardTitle>
+                <CardTitle className="text-sm font-semibold">Core Skills</CardTitle>
               </CardHeader>
-
               <CardContent className="p-0 mt-4">
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
                   {skills.map((skill) => (
@@ -226,8 +259,7 @@ const skills = [
               </CardContent>
             </Card>
           </motion.div>
-          
-          {/* Contact / Quick Links section */}
+
           <motion.div {...fadeIn} transition={{ duration: 0.5, delay: 0.3 }}>
             <div className="mt-8 flex flex-wrap gap-4">
               <Card className="p-4 flex-1 min-w-[260px]">
@@ -237,7 +269,7 @@ const skills = [
                 <CardContent className="p-0 mt-3 text-sm text-foreground">
                   <div className="space-y-2">
                     <div><strong>Email:</strong> gungwibisono@gmail.com</div>
-                    <div><strong>Phone:</strong> (+60) 194468389</div>
+                    <div><strong>Phone:</strong> +60 19-446 8389</div>
                     <div><strong>Location:</strong> Johor, Malaysia</div>
                   </div>
                 </CardContent>
@@ -245,11 +277,12 @@ const skills = [
 
               <Card className="p-4 min-w-[260px]">
                 <CardHeader className="p-0">
-                  <CardTitle className="text-sm">Quick Links</CardTitle>
+                  <CardTitle className="text-sm">Links</CardTitle>
                 </CardHeader>
                 <CardContent className="p-0 mt-3 text-sm text-foreground">
                   <ul className="space-y-2">
                     <li><a href="https://github.com/agungwibi" target="_blank" rel="noreferrer" className="underline">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/agungwibi/" target="_blank" rel="noreferrer" className="underline">LinkedIn</a></li>
                     <li><a href="mailto:gungwibisono@gmail.com" className="underline">Email</a></li>
                     <li><a href="/AGUNG_WIBISONO.pdf" download className="underline">Download CV</a></li>
                   </ul>
@@ -258,7 +291,6 @@ const skills = [
             </div>
           </motion.div>
         </section>
-
       </div>
     </main>
   );
